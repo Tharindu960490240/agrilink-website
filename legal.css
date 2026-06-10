@@ -1,0 +1,245 @@
+/* ============================================================
+   legal.css — policy.html & conditon.html only
+   Requires: style.css loaded first
+   ============================================================ */
+
+/* ── Document Layout ────────────────────────────────────────── */
+.legal-main {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 32px;
+  padding: 56px 0 88px;
+  align-items: start;
+}
+
+/* ── Document Body ───────────────────────────────────────────── */
+.legal-document {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 48px 52px;
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-document p {
+  font-size: 0.96rem;
+  color: var(--muted-color);
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+
+.legal-document a {
+  color: var(--blue-main);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+.legal-document a:hover {
+  color: var(--blue-dark);
+}
+
+.legal-document hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 36px 0;
+}
+
+.legal-document h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 36px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--blue-pale);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legal-document h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 22px;
+  background: var(--button-success-bg);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.legal-document h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 22px 0 8px;
+}
+
+/* ── Styled Lists ────────────────────────────────────────────── */
+.styled-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.styled-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--muted-color);
+  line-height: 1.7;
+  background: var(--main-bg-color);
+  border: 1px solid var(--border-color);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+.styled-list li:hover {
+  border-color: var(--blue-light);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Icon colors via svg inside list items */
+.styled-list li svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.styled-list li svg.color-green,
+.styled-list li .color-green {
+  stroke: #16a34a;
+}
+.styled-list li svg.color-red,
+.styled-list li .color-red {
+  stroke: #dc2626;
+}
+.styled-list li svg.color-amber,
+.styled-list li .color-amber {
+  stroke: #d97706;
+}
+.styled-list li svg.color-primary,
+.styled-list li .color-primary {
+  stroke: var(--blue-main);
+}
+
+/* Lucide icon fallback (when lucide renders <svg> inside <i>) */
+.styled-list li i {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+.legal-sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+.sidebar-widget {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-widget h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-links li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--muted-color);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+.sidebar-links li a::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+.sidebar-links li a:hover {
+  color: var(--blue-main);
+  background: var(--blue-pale);
+  border-color: var(--blue-light);
+}
+.sidebar-links li a:hover::before {
+  background: var(--blue-main);
+}
+.sidebar-links li a.active {
+  color: var(--blue-main);
+  background: var(--blue-pale);
+  font-weight: 600;
+  border-color: var(--blue-light);
+}
+.sidebar-links li a.active::before {
+  background: var(--blue-main);
+}
+
+/* Contact CTA in sidebar */
+.sidebar-contact {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--button-success-bg);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.sidebar-contact p {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.sidebar-contact .btn {
+  background: #fff;
+  color: var(--blue-main);
+  font-size: 0.82rem;
+  padding: 9px 20px;
+  width: 100%;
+  justify-content: center;
+}
+.sidebar-contact .btn:hover {
+  background: var(--blue-pale);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .legal-main {
+    grid-template-columns: 1fr;
+  }
+  .legal-sidebar {
+    position: static;
+  }
+}
+@media (max-width: 768px) {
+  .legal-document {
+    padding: 28px 22px;
+  }
+}

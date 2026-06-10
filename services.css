@@ -1,0 +1,522 @@
+/* ============================================================
+   services.css — Service detail pages
+   Intro · Section layouts · Cards · Bullets · Reporting row
+   CTA banner · Responsive
+   ============================================================ */
+
+/* ── Section wrappers ───────────────────────────────────────── */
+.svc-section {
+  padding: 88px 0;
+  background-color: var(--card-color);
+}
+.svc-section-alt {
+  padding: 88px 0;
+  background: var(--main-bg-color);
+  border-top: 1px solid var(--border-med);
+  border-bottom: 1px solid var(--border-med);
+}
+
+/* ── Section header (centred) ───────────────────────────────── */
+.svc-section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+.svc-section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.svc-section-header p {
+  font-size: 1rem;
+  color: var(--muted-color);
+  line-height: 1.85;
+}
+
+/* ── Intro two-column layout ────────────────────────────────── */
+.svc-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.svc-intro-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.22;
+  margin-bottom: 18px;
+}
+.svc-intro-text p {
+  font-size: 0.97rem;
+  color: var(--muted-color);
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+.svc-intro-image {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+.svc-intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Bullet / perk list ─────────────────────────────────────── */
+.svc-bullet-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+.svc-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.91rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+.svc-bullet-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--blue-main);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Cards grid ─────────────────────────────────────────────── */
+.svc-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+/* ── Services ────────────────────────────────────────────────── */
+.services-section {
+  background: var(--main-bg-color);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+  box-shadow: var(--shadow-xs);
+}
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--button-success-bg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background: var(--blue-pale);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: background var(--transition);
+}
+.service-icon-wrap svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--blue-main);
+  transition: stroke var(--transition);
+}
+.service-card:hover .service-icon-wrap {
+  background: var(--blue-main);
+}
+.service-card:hover .service-icon-wrap svg {
+  stroke: #fff;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--muted-color);
+  line-height: 1.78;
+  margin-bottom: 24px;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--blue-main);
+  transition:
+    gap var(--transition),
+    color var(--transition);
+}
+.service-link svg {
+  width: 15px;
+  height: 15px;
+}
+.service-link:hover {
+  color: var(--blue-dark);
+  gap: 10px;
+}
+
+/* ── Reporting row (image + bullets two-col) ────────────────── */
+.svc-reporting-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.svc-reporting-row > div:first-child {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+.svc-reporting-row > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.svc-report {
+  padding: 36px 32px;
+  padding: 40px 36px;
+  background: var(--card-color);
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-lg);
+}
+
+/* ── CTA banner ─────────────────────────────────────────────── */
+.svc-cta-banner {
+  background: linear-gradient(135deg, #0d47a1 0%, #2196f3 60%, #64b5f6 100%);
+  border-radius: var(--radius-lg);
+  padding: 52px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  box-shadow: var(--shadow-xl);
+}
+.svc-cta-text h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+.svc-cta-text p {
+  font-size: 0.97rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.78;
+  max-width: 560px;
+}
+
+/* ── Reveal animation delay helpers ────────────────────────── */
+[data-delay="100"] {
+  transition-delay: 0.1s;
+}
+[data-delay="200"] {
+  transition-delay: 0.2s;
+}
+[data-delay="300"] {
+  transition-delay: 0.3s;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. PHOTO GALLERY  (brokerage page — 2-col with hover zoom)
+   ══════════════════════════════════════════════════════════════ */
+.svc-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.svc-gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.svc-gallery-item img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.svc-gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   8. SOFTWARE BANNER  (livestock page — UNIFORM-Agri highlight)
+   ══════════════════════════════════════════════════════════════ */
+.svc-software-banner {
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
+  border-radius: var(--radius-lg);
+  padding: 52px 56px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+.svc-software-banner::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 280px;
+  height: 280px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.svc-software-banner-text h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.svc-software-banner-text p {
+  font-size: 0.97rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.78;
+  max-width: 560px;
+}
+.svc-software-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-md);
+  padding: 24px 32px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+.svc-software-badge span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 6px;
+}
+.svc-software-badge strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fff;
+  line-height: 1.2;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   9. SECTOR CARDS  (livestock page — centred icon cards)
+   ══════════════════════════════════════════════════════════════ */
+.svc-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.svc-sector-card {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+  box-shadow: var(--shadow-xs);
+}
+.svc-sector-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--button-success-bg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.svc-sector-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.svc-sector-card:hover::before {
+  transform: scaleX(1);
+}
+
+.svc-sector-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background: var(--blue-pale);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: background var(--transition);
+}
+.svc-sector-icon-wrap svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--blue-main);
+  transition: stroke var(--transition);
+}
+.svc-sector-card:hover .svc-sector-icon-wrap {
+  background: var(--blue-main);
+}
+.svc-sector-card:hover .svc-sector-icon-wrap svg {
+  stroke: #fff;
+}
+
+.svc-sector-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.svc-sector-card p {
+  font-size: 0.9rem;
+  color: var(--muted-color);
+  line-height: 1.78;
+  margin-bottom: 24px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   11. REVEAL ANIMATION DELAY HELPERS
+   ══════════════════════════════════════════════════════════════ */
+[data-delay="100"] {
+  transition-delay: 0.1s;
+}
+[data-delay="200"] {
+  transition-delay: 0.2s;
+}
+[data-delay="300"] {
+  transition-delay: 0.3s;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   12. RESPONSIVE
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .svc-intro,
+  .svc-reporting-row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .svc-intro-image,
+  .svc-reporting-row > div:first-child {
+    max-height: 400px;
+  }
+  .svc-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 44px 40px;
+  }
+
+  .svc-software-banner {
+    grid-template-columns: 1fr;
+    padding: 44px 40px;
+  }
+  .svc-software-badge {
+    width: fit-content;
+  }
+}
+
+@media (max-width: 768px) {
+  .svc-section,
+  .svc-section-alt {
+    padding: 64px 0;
+  }
+  .svc-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .svc-sector-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .svc-gallery {
+    grid-template-columns: 1fr;
+  }
+  .svc-gallery-item img {
+    height: 220px;
+  }
+  .svc-cta-banner {
+    padding: 36px 28px;
+  }
+  .svc-cta-text h3 {
+    font-size: 1.35rem;
+  }
+  .svc-software-banner {
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .svc-section,
+  .svc-section-alt {
+    padding: 48px 0;
+  }
+  .svc-cta-banner {
+    padding: 28px 20px;
+  }
+  .svc-software-banner {
+    padding: 28px 20px;
+  }
+  .svc-sector-grid {
+    grid-template-columns: 1fr;
+  }
+}
