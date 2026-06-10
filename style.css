@@ -701,6 +701,11 @@ svg {
   transform: translateY(0);
 }
 
+/* Hide by default on desktop */
+.mobile-marketplace-btn {
+  display: none;
+}
+
 /* ── Responsive — shared ────────────────────────────────────── */
 @media (max-width: 1024px) {
   .footer-inner {
@@ -771,6 +776,25 @@ svg {
   }
   .page-hero-content {
     padding: 52px 24px 44px;
+  }
+
+  .mobile-marketplace-btn {
+    display: flex;
+    position: fixed;
+    bottom: 28px;
+    right: 100px;
+    z-index: 1000;
+    background: var(--blue-main);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: var(--transition);
   }
 }
 
